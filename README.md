@@ -1,24 +1,42 @@
-# MatrahDesk — Mimari Planlama ve E-Dönüşüm Dokümantasyonu
+# MatrahDesk
 
-**Matrah** *(Masaüstü Sürümü: **MatrahDesk**)*; **.NET 10 LTS Web API (MSSQL / Docker)**, **Angular 22 + Electron** masaüstü uygulaması ve **Flutter** mobil istemcisinden oluşan, Türkiye **GİB e-Fatura / e-Arşiv (UBL-TR 1.2.1 & XSLT 1.0)** standartlarına uyumlu Ön Muhasebe & E-Dönüşüm platformunun merkezi dokümantasyon ve mimari hub reposudur.
+MatrahDesk, Türkiye odaklı bir ön muhasebe masaüstü uygulamasının portföy projesidir. Bu repo sistemin mimarisini, veri modelini ve geliştirme yol haritasını bir araya getirir.
 
-## Plan Dosyaları (`docs/`)
+## Projeler
 
-| # | Dosya | İçerik |
-|---|---|---|
-| 00 | [Başlangıç ve Genel Bakış](./docs/00-BASLANGIC-VE-GENEL-BAKIS.md) | Zihinsel model, 3 ayrı repo mimarisi, 2026 güncel teknoloji yığını |
-| 01 | [İş Senaryosu ve Kullanıcı Akışları](./docs/01-IS-SENARYOSU-VE-KULLANICI-AKISLARI.md) | 2026 GİB mevzuatı, fatura yaşam döngüsü, masaüstü özellikleri ve ekran listesi |
-| 02 | [Veritabanı Tasarımı (MSSQL)](./docs/02-VERITABANI-TASARIMI-MSSQL.md) | ERD şeması, tablo/index kuralları, `UPDLOCK/HOLDLOCK` ardışık fatura no ve cari ekstre |
-| 03 | [Backend Mimarisi (.NET 10) ve Design Pattern'ler](./docs/03-BACKEND-MIMARISI-DOTNET-VE-PATTERN.md) | 4+1 Clean-Layered yapı, 9 klasik Design Pattern ve REST API sözleşmesi |
-| 04 | [GİB UBL-TR 1.2.1 XML ve XSLT 1.0 Rehberi](./docs/04-UBL-TR-XML-VE-XSLT-REHBERI.md) | XML şablonları (`SATIS`, `TEVKIFAT`, `ISTISNA`, `IADE`, `ApplicationResponse`), Karekod JSON/SVG ve güvenli XSLT motoru |
-| 05 | [Masaüstü (Angular 22 + Electron) ve Mobil (Flutter)](./docs/05-MASAUSTU-ANGULAR-ELECTRON-VE-MOBIL-FLUTTER.md) | Güvenli IPC, `matrah://` protokolü, `safeStorage`, gizli `printToPDF()`, `.exe` paketleme ve Flutter mimarisi |
-| 06 | [Fazlı Uygulama Planı, Git Flow ve Kurulum](./docs/06-FAZLI-UYGULAMA-PLANI-GIT-FLOW-VE-KURULUM.md) | Windows kurulum listesi, 5 günlük ısınma, Git Flow + CI, Faz 0–5 yol haritası ve mülakat hazırlığı |
+| Repo | İçerik |
+| --- | --- |
+| [MatrahDesk](https://github.com/sturansahin/MatrahDesk) | Mimari kararlar, kullanıcı akışları ve yol haritası |
+| [matrah-api](https://github.com/sturansahin/matrah-api) | .NET 10, EF Core ve SQL Server ile REST API |
+| [matrah-desktop](https://github.com/sturansahin/matrah-desktop) | Angular, Angular Material ve Electron ile Windows istemcisi |
 
-## 3 Ayrı Repo Mimarisi
+## Yerel demo
 
-| Repo | Rol | Teknoloji | Durum |
-|---|---|---|---|
-| **MatrahDesk** *(bu repo)* | Mimari Plan & Dokümantasyon Hub | Markdown, Mermaid, Git Flow | Aktif |
-| **matrah-api** | Backend REST API & E-Dönüşüm Motoru | .NET 10 LTS, EF Core 10, MSSQL (Docker), Scalar OpenAPI, xUnit | Faz 0 (`v0.1.0`) |
-| **matrah-desktop** | Windows Masaüstü Uygulaması | Angular 22, Angular Material 22, Electron (`esbuild`, `safeStorage`, `matrah://`) | Faz 0 (`v0.1.0`) |
-| **matrah-mobile** | Mobil Yönetici & Onay Uygulaması | Flutter 3.50+ / Dart 3, Dio | Faz 4 (Planlı) |
+1. API reposundaki kurulum adımlarıyla SQL Server ve API'yi başlat.
+2. Masaüstü reposundaki kurulum adımlarıyla Electron uygulamasını aç.
+3. Giriş ekranında `http://localhost:5080` adresini test et ve sentetik bilgilerle bir demo şirketi oluştur.
+
+| Adım | Kılavuz |
+| --- | --- |
+| API ve veritabanı kurulumu | [matrah-api](https://github.com/sturansahin/matrah-api#yerel-kurulum) |
+| Windows istemcisini çalıştırma | [matrah-desktop](https://github.com/sturansahin/matrah-desktop#yerel-kurulum) |
+
+## Mimari
+
+| Belge | Kapsam |
+| --- | --- |
+| [Genel bakış](docs/00-BASLANGIC-VE-GENEL-BAKIS.md) | Proje yapısı ve teknoloji seçimi |
+| [Kullanıcı akışları](docs/01-IS-SENARYOSU-VE-KULLANICI-AKISLARI.md) | İş senaryoları, fatura yaşam döngüsü ve ekranlar |
+| [SQL Server veri modeli](docs/02-VERITABANI-TASARIMI-MSSQL.md) | Şirket ayrımı, fatura numaralandırma ve cari ekstre |
+| [API mimarisi](docs/03-BACKEND-MIMARISI-DOTNET-VE-PATTERN.md) | Katmanlar, tasarım kararları ve planlanan API sözleşmesi |
+| [UBL-TR ve XSLT tasarımı](docs/04-UBL-TR-XML-VE-XSLT-REHBERI.md) | Planlanan e-belge üretimi, doğrulama ve önizleme |
+| [Masaüstü ve mobil tasarım](docs/05-MASAUSTU-ANGULAR-ELECTRON-VE-MOBIL-FLUTTER.md) | Electron süreçleri, yerel depolama ve mobil istemci planı |
+| [Yol haritası ve Git akışı](docs/06-FAZLI-UYGULAMA-PLANI-GIT-FLOW-VE-KURULUM.md) | Fazların kapsamı, bitiş ölçütleri ve dal düzeni |
+
+## Geliştirme durumu
+
+- **Faz 0 · v0.1.0** — Şirket kaydı, oturum açma, profil yönetimi, API sağlık kontrolü ve masaüstü kabuğu.
+- **Faz 1** — Cari ve ürün kartları, satış faturası, stok hareketi, tahsilat ve cari ekstre.
+- **Sonraki fazlar** — UBL-TR, XSLT, GİB entegrasyonu simülasyonu ve mobil istemci.
+
+Yerel geliştirmede sentetik şirket ve müşteri bilgileri kullan.
